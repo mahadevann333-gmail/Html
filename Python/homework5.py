@@ -1,12 +1,34 @@
-# Create two sets
-frontend = {"Aadhi" , "Sooraj" , "Vinu"}
-backend = {"Abhi" , "Amritha" , "Rahul"}
-
-# Add a new student Backend course
-frontend.add("Amal")
+frontend = {"Amal","abhiraj","Ajin"}
+Backend = {"anagha","amritha","abhi"}
+Backend.add("akshay")
+print(Backend)
+frontend.remove("Ajin")
 print(frontend)
 
-# Remove a student from Frontend course
-frontend.remove("vinu")
-print(frontend)
+# Students enrolled in both courses
+print(frontend & Backend)
 
+# Students only in Backend
+print(Backend - frontend)
+
+# Total unique students
+print(len(frontend | Backend))
+
+# Create a dictionary
+course = {
+    "Frontend": len(frontend),
+    "Backend": len(Backend)
+}
+
+# Print course names and student counts
+for x, y in course.items():
+    print(f"Course: {x}, Students: {y}")
+
+
+# Dictionary comprehension to add Fullstack
+new_course = {
+    x: y for x, y in course.items()
+}
+new_course["Fullstack"] = sum(course.values())
+
+print(new_course)

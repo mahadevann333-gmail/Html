@@ -1,0 +1,30 @@
+Enter the name of new_item:
+Enter the name of new_item:
+Enter the name of new_item:
+Enter the name of new_item:
+Enter the name of new_item:
+Enter the name of new_item:
+Enter the name of new_item:
+Enter the name of new_item:
+Enter the name of new_item:
+
+Phone
+pencil
+phone 
+pencil
+orange
+apple
+kiwi
+kevii
+apple
+apple
+orange
+apple
+phone
+
+pencil
+grapes
+hfhyf
+boat
+bag
+bag

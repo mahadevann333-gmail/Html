@@ -1,0 +1,129 @@
+
+import os
+import shutil
+import hashlib
+
+# Get directory path from user
+path = input("Enter directory path: ")
+
+# Check whether directory exists
+if not os.path.isdir(path):
+    print("Invalid directory path!")
+
+else:
+    print("\nFiles will be organized into folders.")
+    confirm = input("Do you want to continue? (yes/no): ")
+
+    if confirm.lower() == "yes":
+
+        # File categories
+        folders = {
+            "Images": [".jpg", ".jpeg", ".png"],
+            "Documents": [".pdf", ".doc", ".docx", ".txt"],
+            "Spreadsheets": [".xls", ".xlsx", ".csv"],
+            "Python_Files": [".py"],
+            "Archives": [".zip", ".rar"],
+            "Others": []
+        }
+
+        # Create folders
+        for folder in list(folders.keys()) + ["Duplicates"]:
+            os.makedirs(os.path.join(path, folder), exist_ok=True)
+
+        total = 0
+        moved = 0
+        duplicates = 0
+        errors = 0
+        storage = 0
+
+        file_hashes = {}
+        category_count = {folder: 0 for folder in folders}
+
+        # Scan files and subfolders
+        for root, dirs, files in os.walk(path):
+
+            # Ignore hidden directories and organizer folders
+            dirs[:] = [d for d in dirs
+                       if not d.startswith(".")
+                       and d not in list(folders.keys())
+                       and d != "Duplicates"]
+
+            for file in files:
+
+                if file.startswith("."):
+                    continue
+
+                source = os.path.join(root, file)
+
+                try:
+                    total += 1
+                    size = os.path.getsize(source)
+                    storage += size
+
+                    # Identify duplicate using file content
+                    file_hash = hashlib.md5(open(source, "rb").read()).hexdigest()
+
+                    if file_hash in file_hashes:
+                        destination_folder = "Duplicates"
+                        duplicates += 1
+                    else:
+                        file_hashes[file_hash] = source
+
+                        extension = os.path.splitext(file)[1].lower()
+
+                        destination_folder = "Others"
+
+                        for folder, extensions in folders.items():
+                            if extension in extensions:
+                                destination_folder = folder
+                                break
+
+                        category_count[destination_folder] += 1
+
+                    # Destination path
+                    destination = os.path.join(
+                        path, destination_folder, file
+                    )
+
+                    # Prevent overwriting
+                    name, ext = os.path.splitext(file)
+                    count = 1
+
+                    while os.path.exists(destination):
+                        destination = os.path.join(
+                            path,
+                            destination_folder,
+                            f"{name}_{count}{ext}"
+                        )
+                        count += 1
+
+                    # Move file
+                    shutil.move(source, destination)
+                    moved += 1
+
+                except Exception as e:
+                    errors += 1
+                    print("Error:", file, e)
+
+        # Generate report
+        report = os.path.join(path, "File_Report.txt")
+
+        with open(report, "w") as f:
+            f.write("FILE ORGANIZER REPORT\n")
+            f.write("---------------------\n")
+            f.write(f"Total files scanned: {total}\n")
+            f.write(f"Files moved: {moved}\n")
+            f.write(f"Duplicate files: {duplicates}\n")
+            f.write(f"Files not processed: {errors}\n")
+            f.write(f"Total storage: {storage} bytes\n")
+
+            f.write("\nCategory Details:\n")
+
+            for folder, number in category_count.items():
+                f.write(f"{folder}: {number}\n")
+
+        print("\nFile organization completed!")
+        print("Report saved as File_Report.txt")
+
+    else:
+        print("File organization cancelled.")

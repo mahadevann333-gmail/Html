@@ -1,0 +1,11 @@
+
+# Get the new item name from the user
+item = input("Enter the name of new item:")
+
+# Open the file in append mode
+with open("items.txt", "a+") as file:
+     file.write(item + "\n")
+
+     file.seek(0)
+     print("Full list of items:")
+     print(file.read())

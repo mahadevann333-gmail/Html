@@ -1,0 +1,44 @@
+
+from abc import ABC, abstractmethod
+
+# General User class (Abstract class)
+class User(ABC):
+    def __init__(self, name, joining_year):
+        self.name = name
+        self.joining_year = joining_year
+
+    # Calculate years on the platform
+    def years_on_platform(self):
+        return 2025 - self.joining_year
+
+    # Abstract method
+    @abstractmethod
+    def get_role(self):
+        pass
+
+    # Special print method
+    def __str__(self):
+        return "{} is a {} and has been using the platform for {} years.".format(
+            self.name, self.get_role(), self.years_on_platform()
+        )
+
+
+# Customer class
+class Customer(User):
+    def get_role(self):
+        return "Customer"
+
+
+# Vendor class
+class Vendor(User):
+    def get_role(self):
+        return "Vendor"
+
+
+# Create objects
+customer1 = Customer("Rahul", 2020)
+vendor1 = Vendor("Arun", 2018)
+
+# Print user details
+print(customer1)
+print(vendor1)
