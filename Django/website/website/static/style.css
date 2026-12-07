@@ -1,0 +1,53 @@
+body {
+    background-color: lightblue;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    padding: 30px;
+}
+
+h1 {
+    color: darkblue;
+    margin-bottom: 30px;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.image-box {
+    background-color: white;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+img {
+    width: 250px;
+    height: 180px;
+    border-radius: 8px;
+}
+
+.image-box p {
+    color: black;
+    font-size: 16px;
+}
+
+button {
+    background-color: blue;
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: darkblue;
+}
+
+a {
+    color: darkblue;
+    text-decoration: none;
+}

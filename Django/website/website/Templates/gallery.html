@@ -1,0 +1,37 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Image Gallery</title>
+
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <script src="{% static 'js/script.js' %}" defer></script>
+</head>
+<body>
+
+    <h1>My Image Gallery</h1>
+
+    <div class="gallery">
+
+        <div class="image-box">
+            <img src="https://picsum.photos/id/1015/300/200" alt="Mountain landscape">
+            <p>Beautiful Mountain</p>
+        </div>
+
+        <div class="image-box">
+            <img src="https://picsum.photos/id/1025/300/200" alt="Dog">
+            <p>Cute Dog</p>
+        </div>
+
+        <div class="image-box">
+            <img src="https://picsum.photos/id/1011/300/200" alt="Nature">
+            <p>Beautiful Nature</p>
+        </div>
+
+    </div>
+
+    <a href="{% url 'contact' %}">Go to Contact Page</a>
+
+</body>
+</html>
