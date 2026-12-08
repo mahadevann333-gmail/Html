@@ -23,7 +23,7 @@ def employee_list(request):
         }
     ]
 
-    return render(request, 'employees/employee_list.html', {
+    return render(request, 'employees/employees_list.html', {
         'employees': employees
     })
 # Create your views here.
