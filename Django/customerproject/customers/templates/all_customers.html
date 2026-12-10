@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>All Customers</title>
+</head>
+<body>
+
+    <h2>All Customers</h2>
+
+    {% if customers %}
+
+        {% for customer in customers %}
+
+            <p>
+                <strong>Name:</strong> {{ customer.name }} <br>
+                <strong>Email:</strong> {{ customer.email }}
+            </p>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No customers found.</p>
+
+    {% endif %}
+
+    <a href="{% url 'add_customer' %}">Add Customer</a>
+
+    <br><br>
+
+    <a href="{% url 'filtered_customers' %}">
+        View Filtered Customers
+    </a>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book List</title>
+</head>
+<body>
+
+    <h2>All Saved Books</h2>
+
+    {% if books %}
+
+        {% for book in books %}
+
+            <p>
+                <strong>Title:</strong> {{ book.title }} <br>
+                <strong>Author:</strong> {{ book.author }}
+            </p>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No books found.</p>
+
+    {% endif %}
+
+    <a href="{% url 'add_book' %}">Add Another Book</a>
+
+</body>
+</html>
